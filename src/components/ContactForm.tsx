@@ -110,8 +110,8 @@ export default function ContactForm() {
         <input type="text" id="f-company" name="company" tabIndex={-1} autoComplete="off" />
       </div>
       <div className="form__foot">
-        <button type="submit" className="btn btn--accent" disabled={status.kind === "sending"}>
-          {status.kind === "sending" ? "Sending…" : "Send message"} <span aria-hidden="true">→</span>
+        <button type="submit" className="btn btn--red" disabled={status.kind === "sending"}>
+          {status.kind === "sending" ? "Sending…" : "Send message"} <span className="btn__icon" aria-hidden="true">▸</span>
         </button>
         <p id="form-status" className={`form__status form__status--${status.kind}`} role="status" aria-live="polite">{status.text}</p>
       </div>

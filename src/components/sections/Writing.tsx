@@ -1,45 +1,59 @@
 import Link from "next/link";
 import Split from "../Split";
+import Eyebrow from "../Eyebrow";
 import { articles, authorPage, fmtDate } from "@/content/writing";
 
 export default function Writing() {
   const featured = articles.filter((a) => a.featured);
+  const cards = featured.slice(0, 6);
+  const rest = featured.slice(6);
 
   return (
-    <section className="writing section--paper" id="writing" tabIndex={-1} aria-labelledby="writing-title">
+    <section className="writing s-sand" id="writing" tabIndex={-1} aria-labelledby="writing-title">
       <div className="wrap">
-        <div className="masthead" data-reveal="up">
-          <p className="label"><span className="label__n">(05)</span> Writing</p>
-          <p className="label">Brand Equity · The Economic Times</p>
-          <p className="label">Jan 2022 — Jan 2023</p>
-        </div>
-        <h2 id="writing-title" className="writing__title"><Split text="The business of brands, on the record." italic={["brands,"]} /></h2>
-
-        <div className="writing__grid">
-          <div className="writing__intro" data-reveal="up">
-            <p className="writing__dek">For a year at ETBrandEquity (Times Internet), Reda reported on marketing, advertising and the business landscape of brands — from royal-themed campaigns to the economics of a blue tick.</p>
-            <a href={authorPage} target="_blank" rel="noopener noreferrer" className="btn btn--ink">
-              All articles on ETBrandEquity <span aria-hidden="true">↗</span><span className="sr-only">(opens in a new tab)</span>
-            </a>
-            <Link href="/work/etbrandequity/" className="textlink">The full archive — {articles.length} articles →</Link>
+        <div className="sec-head">
+          <div>
+            <Eyebrow>Writing · ETBrandEquity · Jan 2022 – Jan 2023</Eyebrow>
+            <h2 id="writing-title" className="h2"><Split text="Notes from the newsroom." italic={["newsroom."]} /></h2>
           </div>
-
-          <ol className="headlines" data-reveal="stagger">
-            {featured.map((h, i) => (
-              <li key={h.url} className="headline">
-                <a href={h.url} target="_blank" rel="noopener noreferrer" className="headline__link">
-                  <span className="headline__n">{String(i + 1).padStart(2, "0")}</span>
-                  <span>
-                    <span className="headline__kicker">{h.exclusive ? "Exclusive · " : ""}<time dateTime={h.date}>{fmtDate(h.date)}</time></span>
-                    <span className="headline__title">{h.title} <span aria-hidden="true" className="headline__arrow">↗</span></span>
-                    <span className="sr-only">(opens ETBrandEquity in a new tab)</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ol>
+          <div className="sec-head__side" data-reveal="up">
+            <p>For a year at Brand Equity by The Economic Times (Times Internet), Reda reported on marketing, advertising and the business landscape of brands — from royal-themed campaigns to the economics of a blue tick.</p>
+            <div className="btn-row">
+              <Link href="/work/etbrandequity/" className="btn btn--ink">All {articles.length} articles <span className="btn__icon" aria-hidden="true">▸</span></Link>
+              <a href={authorPage} target="_blank" rel="noopener noreferrer" className="btn btn--line">Author page <span className="btn__icon" aria-hidden="true">↗</span><span className="sr-only">(opens in a new tab)</span></a>
+            </div>
+          </div>
         </div>
-        <p className="writing__note label">Published under the byline “Reda Fatma Mobin”.</p>
+
+        <ul className="notes" data-reveal="stagger">
+          {cards.map((a) => (
+            <li key={a.url}>
+              <a href={a.url} target="_blank" rel="noopener noreferrer" className="note" data-cursor="Read">
+                <span className="note__top mono-cap">
+                  <span>{a.section}</span>
+                  <time dateTime={a.date}>{fmtDate(a.date)}</time>
+                </span>
+                {a.exclusive && <span className="note__tag">Exclusive</span>}
+                <span className="note__title">{a.title}</span>
+                <span className="note__by mono-cap">By Reda Fatma Mobin · Read on ETBrandEquity <span aria-hidden="true">↗</span></span>
+                <span className="sr-only">(opens in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ul>
+
+        <ol className="notes-list" data-reveal="stagger">
+          {rest.map((a) => (
+            <li key={a.url}>
+              <a href={a.url} target="_blank" rel="noopener noreferrer">
+                <span className="mono-cap"><time dateTime={a.date}>{fmtDate(a.date)}</time></span>
+                <span className="notes-list__title">{a.title}</span>
+                <span aria-hidden="true">↗</span>
+                <span className="sr-only">(opens ETBrandEquity in a new tab)</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   );

@@ -28,7 +28,7 @@ Requires Node 20+ (built and tested on Node 24).
 | Framework | **Next.js 16 (App Router) + React 19 + TypeScript** | Static export, per-page metadata, file-based case-study routes |
 | Styling | **Hand-written CSS with design tokens** (`src/app/globals.css`) | Full art-direction control; no runtime CSS |
 | Motion | **GSAP 3 + ScrollTrigger**, **Lenis** smooth scroll | Split-word reveals, clip-path image reveals, parallax, pinned horizontal Process section |
-| Fonts | `next/font` (self-hosted): **Instrument Serif** (display), **DM Sans** (text), **DM Mono** (labels/timecode) | No layout shift and no third-party font requests |
+| Fonts | `next/font` (self-hosted): **Anton** (condensed display), **Hanken Grotesk** (text), **DM Mono** (slate labels/timecode) | No layout shift and no third-party font requests |
 | Images | `sharp` pipeline → responsive **AVIF + WebP** | Small files, `srcset`/`sizes`, intrinsic dimensions (CLS = 0) |
 
 Runtime dependencies are only `next`, `react`, `react-dom`, `gsap` and `lenis`.
@@ -69,10 +69,12 @@ website/
 
 ## 4. Design system
 
-- **Palette** (tokens on `:root`), taken from her own material: cinematic charcoal `#110f0e`, warm ivory `#f1ebe2`, terracotta `#e0916b` (and `#a84a2a` for use on light backgrounds), slate blue `#6574b8` / deep slate `#171a2b` (the gradient from her PDF), and dusty rose `#d9a7a0`. Each project also has its own `--accent`, drawn from its imagery (the grey-green Yamuna for Gharq, dusk amber for Crossroads, Fitoor red and so on).
-- **Texture:** a fixed film-grain overlay that echoes the PDF’s grain.
-- **Navigation:** 01 About · 02 Work · 03 Index · 04 Photography · 05 Writing · 06 Contact. It appears on every page, and links from a case study return to the home page section. **Work** is the curated featured experience; **Index** (`/#index`) is the complete filterable directory of all 10 projects. The active item is tracked by scroll position and marked by a gliding hairline with a dot; hovering rolls the label. In the mobile menu, the active item is set in terracotta italic.
-- **Structure:** the home page is told in acts. *Meet Reda* → *Selected Work* (**Act I: The Storyteller**, **Act II: The Strategist**, then a filterable Index of all 10 projects across all 7 categories) → *Process* (a pinned horizontal sequence, plus a “call sheet” of skills and kit) → *Photography* (asymmetric grid and lightbox) → *Writing* (newspaper masthead) → *Contact*.
+- **Palette** (tokens on `:root`): screening-room black `#080707` / `#0b0a09`, warm sand `#ede6da` and cream `#fbf8f2` paper sections, cinema red `#e03c31` for text on black, `#c8352b` for button fills and `#b93329` on light backgrounds, with amber `#e8a04a` as a rare secondary light. Each project keeps its own `--accent`.
+- **Texture & details:** a subtle film-grain overlay; REC dots and running timecode; square uppercase buttons with a ▸ icon block; `■ [ LABEL ]` slate-style section labels.
+- **Navigation:** wordmark logo (red dot + REDA FATIMA MOBIN) and 01 About · 02 Work · 03 Index · 04 Photography · 05 Writing · 06 Contact, plus a GET IN TOUCH button on wide screens. Links from a project page return to the home section. The active item is tracked by scroll position and marked by a gliding red hairline; hovering rolls the label. Project pages highlight INDEX, and their breadcrumb reads ← INDEX > PROJECT.
+- **Structure (home):** full-bleed hero with the selected-work list → *Meet Reda* (cinema-screen intro, portraits, three dimensions) → *Journey* (her career written as a screenplay page) → *Work*: **Now Showing** (pinned 35mm filmstrip of the six films) → **Seven ways to tell a story** (clapperboard slates that open the Index filtered) → **Where the work gets made** (organisations credits roll + the four strategy projects) → *Index* (filterable directory) → *Process* (pinned edit timeline with playhead; clips are clickable) + call sheet of skills & kit → *Recognition* (festival laurels and documented counts) → *Voices* (subtitle lines from her films) → *Photography* (contact-sheet grid + lightbox) → *Writing* (newsroom cards, verified links) → *Contact* → footer with giant wordmark.
+- **Project pages:** dark title card over a still → sand sheet with sticky poster beside Synopsis / Credits / Recognition / Watch → galleries, trailer and blocks → full-bleed “Next project” banner.
+- **Build note:** `npm run build` also runs `scripts/flatten-rsc.mjs` (postbuild), which writes the flattened prefetch files the Next.js router requests on static hosts.
 
 ## 5. Replacing photographs and videos
 

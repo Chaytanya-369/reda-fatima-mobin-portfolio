@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Instrument_Serif, DM_Sans, DM_Mono } from "next/font/google";
+import { Anton, Hanken_Grotesk, DM_Mono } from "next/font/google";
 import "./globals.css";
 import { site, contact, SITE_URL } from "@/content/site";
 import Nav from "@/components/Nav";
@@ -8,9 +8,10 @@ import SmoothScroll from "@/components/SmoothScroll";
 import MotionDirector from "@/components/MotionDirector";
 import Cursor from "@/components/Cursor";
 
-const serif = Instrument_Serif({ subsets: ["latin"], weight: "400", style: ["normal", "italic"], variable: "--font-serif", display: "swap" });
-const sans = DM_Sans({ subsets: ["latin"], variable: "--font-sans", display: "swap" });
-const mono = DM_Mono({ subsets: ["latin"], weight: ["400"], variable: "--font-mono", display: "swap", preload: false });
+/* Type system: Anton (condensed display), Hanken Grotesk (text), DM Mono (slate labels & timecode). */
+const display = Anton({ subsets: ["latin"], weight: "400", variable: "--font-display", display: "swap" });
+const sans = Hanken_Grotesk({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--font-sans", display: "swap" });
+const mono = DM_Mono({ subsets: ["latin"], weight: ["400", "500"], variable: "--font-mono", display: "swap", preload: false });
 
 const hasDomain = Boolean(process.env.NEXT_PUBLIC_SITE_URL);
 
@@ -36,7 +37,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#110f0e",
+  themeColor: "#0b0a09",
   width: "device-width",
   initialScale: 1,
 };
@@ -60,7 +61,7 @@ const boot = `(function(){var d=document.documentElement;d.classList.add('js');i
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${serif.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en" className={`${display.variable} ${sans.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: boot }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />

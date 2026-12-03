@@ -121,8 +121,9 @@ export default function Nav() {
     <header className={`nav ${scrolled ? "is-scrolled" : ""} ${hidden && !open ? "is-hidden" : ""} ${open ? "is-open" : ""}`}>
       <div className="nav__bar">
         <Link href="/" className="nav__mark" onClick={(e) => go(e as MouseEvent<HTMLAnchorElement>, "/#top")}>
-          <span className="nav__mono" aria-hidden="true">R<em>f</em>M</span>
+          <span className="nav__dot" aria-hidden="true" />
           <span className="nav__name">{site.name}</span>
+          <span className="nav__mono" aria-hidden="true">RFM</span>
         </Link>
         <nav aria-label="Primary" className="nav__links">
           <ul ref={listRef}>
@@ -139,6 +140,9 @@ export default function Nav() {
           </ul>
           <span className="nav__indicator" ref={barRef} aria-hidden="true" />
         </nav>
+        <Link href="/#contact" className="nav__cta" onClick={(e) => go(e, "/#contact")}>
+          Get in touch <span className="btn__icon" aria-hidden="true">▸</span>
+        </Link>
         <button ref={toggleRef} className="nav__toggle" aria-expanded={open} aria-controls="menu-panel" onClick={() => setOpen((o) => !o)}>
           <span className="nav__toggle-text">{open ? "Close" : "Menu"}</span>
           <span className="nav__burger" aria-hidden="true"><i /><i /></span>

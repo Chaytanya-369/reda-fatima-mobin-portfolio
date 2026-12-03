@@ -78,12 +78,32 @@ export const kit = [
   { group: "Edit & Post", items: ["Final Cut Pro", "VN", "Filmic Pro", "Snapseed", "Canva"] },
 ];
 
-/** The creative process, each stage grounded in documented work. */
+/** The creative process, each stage grounded in documented work. `img` is the still shown on the edit-timeline monitor. */
 export const processStages = [
-  { n: "01", title: "Observe", body: "Noticing the people most of us look past — the divers of the Yamuna, a basketball player pushing against bias.", ref: "Gharq · Crossroads" },
-  { n: "02", title: "Research", body: "Research and transcription for documentary; in-depth analysis of the sports India competes in, turned into social content.", ref: "Gharq · Xtreme Vision" },
-  { n: "03", title: "Write", body: "Screenplays, scripts and dialogues — from an anthology episode to a folk tale retold frame by frame.", ref: "Saayah · Fitoor" },
-  { n: "04", title: "Direct", body: "Directing on set and behind the camera, from fiction and music video to testimonials and vox pops.", ref: "On The Loose · ISB" },
-  { n: "05", title: "Compose", body: "Photographing people, architecture and products, indoors and out, with a deliberate eye for light.", ref: "Photography · Abhaav" },
-  { n: "06", title: "Communicate", body: "Shaping stories for audiences — content strategy, publishing, and reporting on the business of brands.", ref: "ISB · ETBrandEquity" },
+  { n: "01", title: "Observe", body: "Noticing the people most of us look past — the divers of the Yamuna, a basketball player pushing against bias.", ref: "Gharq · Crossroads", img: "crossroads-field" },
+  { n: "02", title: "Research", body: "Research and transcription for documentary; in-depth analysis of the sports India competes in, turned into social content.", ref: "Gharq · Xtreme Vision", img: "gharq-shelter" },
+  { n: "03", title: "Write", body: "Screenplays, scripts and dialogues — from an anthology episode to a folk tale retold frame by frame.", ref: "Saayah · Fitoor", img: "saayah-still" },
+  { n: "04", title: "Direct", body: "Directing on set and behind the camera, from fiction and music video to testimonials and vox pops.", ref: "On The Loose · ISB", img: "otl-highfive" },
+  { n: "05", title: "Compose", body: "Photographing people, architecture and products, indoors and out, with a deliberate eye for light.", ref: "Photography · Abhaav", img: "photo-jewellery" },
+  { n: "06", title: "Communicate", body: "Shaping stories for audiences — content strategy, publishing, and reporting on the business of brands.", ref: "ISB · ETBrandEquity", img: "fitoor-forest" },
+];
+
+/** Organisations named in the portfolio (employers, clients and study). Used for the credits roll. */
+export const organisations = [
+  "Indian School of Business",
+  "ETBrandEquity · The Economic Times",
+  "NerdNerdy Education",
+  "Medizyn Care",
+  "Xtreme Vision Sports Management",
+  "AJK MCRC · Jamia Millia Islamia",
+];
+
+/** Hero background reel (wide, high-resolution stills only). */
+export const heroReel = [
+  { id: "fitoor-turban", slug: "fitoor", label: "Fitoor — Audio-Visual" },
+  { id: "crossroads-stretch", slug: "crossroads", label: "Crossroads — Documentary" },
+  { id: "otl-highfive", slug: "on-the-loose", label: "On The Loose — Music Video" },
+  { id: "saayah-still", slug: "saayah", label: "Saayah — Anthology Episode" },
+  { id: "photo-hands", slug: "abhaav", label: "Abhaav — Photography" },
+  { id: "gharq-diver", slug: "gharq", label: "Gharq — Documentary" },
 ];

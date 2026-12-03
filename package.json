@@ -7,7 +7,8 @@
     "build": "next build",
     "start": "npx serve@14 out",
     "media": "node scripts/optimize-media.mjs",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "postbuild": "node scripts/flatten-rsc.mjs"
   },
   "dependencies": {
     "gsap": "^3.15.1",

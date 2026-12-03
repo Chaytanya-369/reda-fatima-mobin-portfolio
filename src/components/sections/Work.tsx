@@ -1,108 +1,101 @@
 import Link from "next/link";
 import Img from "../Img";
 import Split from "../Split";
-import WorkIndex from "../WorkIndex";
-import { projects } from "@/content/projects";
-
-/** Art direction per film — each feature gets its own composition. */
-const layouts: Record<string, { variant: string; img: string; second?: string; sizes: string }> = {
-  gharq: { variant: "poster", img: "gharq-boat", second: "gharq-poster", sizes: "(max-width: 900px) 92vw, 52vw" },
-  crossroads: { variant: "wide", img: "crossroads-stretch", sizes: "(max-width: 900px) 92vw, 66vw" },
-  fitoor: { variant: "full", img: "fitoor-turban", sizes: "100vw" },
-  "on-the-loose": { variant: "offset", img: "otl-park", sizes: "(max-width: 900px) 92vw, 56vw" },
-  saayah: { variant: "split", img: "saayah-still", second: "saayah-bts-1", sizes: "(max-width: 900px) 92vw, 58vw" },
-  abhaav: { variant: "portrait", img: "photo-hands", sizes: "(max-width: 900px) 80vw, 34vw" },
-};
+import Eyebrow from "../Eyebrow";
+import NowShowing from "../NowShowing";
+import { projects, categories } from "@/content/projects";
+import { organisations } from "@/content/site";
 
 export default function Work() {
-  const films = projects.filter((p) => p.act === "storyteller");
   const strategy = projects.filter((p) => p.act === "strategist");
 
   return (
-    <section className="work section--dark" id="work" tabIndex={-1} aria-labelledby="work-title">
-      <div className="wrap">
-        <header className="sec-head sec-head--split">
-          <p className="label"><span className="label__n">(02)</span> Selected Work</p>
-          <h2 id="work-title" className="display">
-            <Split text="Stories that stay." italic={["stay"]} />
-          </h2>
-          <p className="sec-head__aside" data-reveal="up">Ten projects across documentary, fiction, photography, social media and journalism. Each opens into its own case study.</p>
-        </header>
+    <section className="work" id="work" tabIndex={-1} aria-labelledby="work-title">
+      {/* Act I — films, screenplays, photographs */}
+      <div className="s-black">
+        <NowShowing />
+      </div>
 
-        <div className="act" data-reveal="up">
-          <span className="act__n">Act I</span>
-          <p className="act__title">The Storyteller</p>
-          <p className="act__sub label">Films, screenplays &amp; photographs</p>
+      {/* Disciplines as clapperboards — each opens the Index filtered to that category */}
+      <div className="slates s-sand">
+        <div className="wrap">
+          <div className="sec-head">
+            <div>
+              <Eyebrow>Disciplines</Eyebrow>
+              <h2 className="h2"><Split text="Seven ways to tell a story." italic={["story."]} /></h2>
+            </div>
+            <div className="sec-head__side" data-reveal="up">
+              <p>From documentary to the newsroom — every project sits in one of seven categories. Pick a slate to open the index.</p>
+              <Link href="/#index" className="btn btn--ink">Open the index <span className="btn__icon" aria-hidden="true">▸</span></Link>
+            </div>
+          </div>
+
+          <ul className="slates__grid" data-reveal="stagger">
+            {categories.map((c, i) => {
+              const n = projects.filter((p) => p.category === c.key).length;
+              return (
+                <li key={c.key}>
+                  <Link href={`/?cat=${c.key}#index`} className="slate" data-cursor="Open">
+                    <span className="slate__stick" aria-hidden="true" />
+                    <span className="slate__body">
+                      <span className="slate__table" aria-hidden="true">
+                        <span><em>Scene</em>{String(i + 1).padStart(2, "0")}</span>
+                        <span><em>Take</em>{n}</span>
+                        <span><em>Roll</em>RFM</span>
+                      </span>
+                      <span className="slate__title">{c.label}</span>
+                      <span className="slate__foot">
+                        <span>{c.key.replace("-", " ")}</span>
+                        <span>{n} {n === 1 ? "project" : "projects"}</span>
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
 
-      <div className="features">
-        {films.map((p) => {
-          const l = layouts[p.slug];
-          const media = l.img === p.cover.id ? p.cover : { id: l.img, alt: p.cover.alt };
-          return (
-            <article key={p.slug} className={`feature feature--${l.variant}`} style={{ ["--accent" as string]: p.accent }}>
-              <Link href={`/work/${p.slug}/`} className="feature__link" data-cursor="View">
-                <div className="feature__media" data-reveal="image">
-                  <div className="feature__parallax" data-parallax="0.1">
-                    <Img id={media.id} alt={media.alt} sizes={l.sizes} />
-                  </div>
-                </div>
-                {l.second && (
-                  <div className="feature__second" data-reveal="image" data-delay="0.15">
-                    <Img id={l.second} alt="" sizes="(max-width: 900px) 40vw, 22vw" />
-                  </div>
-                )}
-                <div className="feature__text">
-                  <p className="feature__n label">{p.n} <span>/ {p.format}</span></p>
-                  <h3 className="feature__title"><Split text={p.title} /></h3>
-                  <p className="feature__summary" data-reveal="up">{p.summary}</p>
-                  {p.recognition && (
-                    <p className="feature__rec label" data-reveal="fade">
-                      <span className="laurel" aria-hidden="true">✦</span>
-                      {p.recognition.length > 1 ? `${p.recognition.length} festival selections & screenings` : "Official festival selection"}
-                    </p>
-                  )}
-                  <span className="feature__cta label">View case study <i aria-hidden="true">→</i></span>
-                </div>
-              </Link>
-            </article>
-          );
-        })}
-      </div>
-
-      <div className="strategist section--slate">
+      {/* Act II — the strategist */}
+      <div className="assoc s-black">
         <div className="wrap">
-          <div className="act act--light" data-reveal="up">
-            <span className="act__n">Act II</span>
-            <p className="act__title">The Strategist</p>
-            <p className="act__sub label">Social media, content &amp; journalism</p>
+          <div className="assoc__grid">
+            <div className="assoc__copy">
+              <Eyebrow light>In association with</Eyebrow>
+              <h2 className="h2"><Split text="Where the work gets made." italic={["made."]} /></h2>
+              <p className="assoc__statement" data-reveal="up">
+                Content, told on a deadline. Reda leads organic content strategy for ISB Admissions — and shoots and edits <strong>around 70%</strong> of what goes live herself.
+              </p>
+            </div>
+            <div className="roll" aria-label="Organisations">
+              <ul className="roll__track">
+                {[...organisations, ...organisations].map((o, i) => (
+                  <li key={i} aria-hidden={i >= organisations.length || undefined}>{o}</li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <p className="strategist__statement" data-reveal="up">
-            Content, told on a deadline. Reda leads organic content strategy for ISB Admissions — and shoots and edits <em>around 70%</em> of what goes live herself.
-          </p>
-
-          <ul className="cards">
+          <ul className="crew" data-reveal="stagger">
             {strategy.map((p) => (
-              <li key={p.slug} className="card" style={{ ["--accent" as string]: p.accent }} data-reveal="up">
-                <Link href={`/work/${p.slug}/`} className="card__link" data-cursor="View">
-                  <div className="card__media">
-                    <Img id={p.cover.id} alt={p.cover.alt} sizes="(max-width: 700px) 80vw, 24vw" />
-                  </div>
-                  <p className="card__n label">{p.n} / {p.format}</p>
-                  <h3 className="card__title">{p.title}</h3>
-                  <p className="card__summary">{p.summary}</p>
+              <li key={p.slug} style={{ ["--accent" as string]: p.accent }}>
+                <Link href={`/work/${p.slug}/`} className="crew__card" data-cursor="View">
+                  <span className="crew__meta mono-cap"><span>{p.n}</span><span>{categoryLabel(p.category)}</span></span>
+                  <span className="crew__img"><Img id={p.cover.id} alt={p.cover.alt} sizes="(max-width: 700px) 90vw, 24vw" fill /></span>
+                  <span className="crew__title">{p.title}</span>
+                  <span className="crew__role mono-cap">{p.format}</span>
+                  <span className="crew__sum">{p.summary}</span>
                 </Link>
               </li>
             ))}
           </ul>
         </div>
       </div>
-
-      <div className="wrap">
-        <WorkIndex />
-      </div>
     </section>
   );
+}
+
+function categoryLabel(k: string) {
+  return categories.find((c) => c.key === k)?.label ?? k;
 }
