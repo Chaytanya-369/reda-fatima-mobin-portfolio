@@ -61,7 +61,7 @@ export default function WorkIndex() {
         <div className="sec-head">
           <div>
             <Eyebrow light>Index — the complete directory</Eyebrow>
-            <h2 id="index-title" className="h2"><Split text="The index" italic={["index"]} /> <sup className="index__count">({projects.length})</sup></h2>
+            <h2 id="index-title" className="h2"><Split text="The index" /> <sup className="index__count">({projects.length})</sup></h2>
           </div>
           <div className="chips" role="group" aria-label="Filter work by category">
             <button className="chip" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All</button>

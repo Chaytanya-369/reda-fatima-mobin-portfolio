@@ -55,7 +55,7 @@ export default function Process() {
           <div className="sec-head">
             <div>
               <Eyebrow>Process</Eyebrow>
-              <h2 id="process-title" className="h2"><Split text="From first look to final cut." italic={["final", "cut."]} /></h2>
+              <h2 id="process-title" className="h2"><Split text="From first look to final cut." /></h2>
             </div>
             <p className="sec-head__side" data-reveal="up">Six movements that run through Reda’s work — each one traced to a real project. Scroll the timeline, or pick a clip.</p>
           </div>

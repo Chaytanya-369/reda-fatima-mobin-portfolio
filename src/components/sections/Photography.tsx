@@ -15,7 +15,7 @@ export default function Photography() {
         <div className="sec-head">
           <div>
             <Eyebrow light>Photography</Eyebrow>
-            <h2 id="photo-title" className="h2"><Split text="Frames, held still." italic={["still."]} /></h2>
+            <h2 id="photo-title" className="h2"><Split text="Frames, held still." /></h2>
           </div>
           <div className="sec-head__side" data-reveal="up">
             <p>People, architecture and products — indoors and out. Frames from <em>Fitoor</em>, a story told entirely in still photographs, sit alongside portrait and product work.</p>

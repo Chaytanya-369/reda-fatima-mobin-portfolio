@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   description: site.description,
   applicationName: site.name,
   authors: [{ name: site.name }],
-  keywords: ["Reda Fatima Mobin", "filmmaker", "documentary", "screenwriter", "director", "photography", "social media strategy", "journalism", "ISB"],
+  keywords: ["Reda Fatma Mobin", "filmmaker", "documentary", "screenwriter", "director", "photography", "social media strategy", "journalism", "ISB"],
   alternates: hasDomain ? { canonical: "/" } : undefined,
   openGraph: {
     type: "website",
@@ -29,7 +29,7 @@ export const metadata: Metadata = {
     description: site.description,
     siteName: site.name,
     locale: "en_IN",
-    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Reda Fatima Mobin — Filmmaker, Screenwriter & Creative Strategist" }],
+    images: [{ url: "/og-image.jpg", width: 1200, height: 630, alt: "Reda Fatma Mobin — Filmmaker, Screenwriter & Creative Strategist" }],
   },
   twitter: { card: "summary_large_image", title: site.title, description: site.description, images: ["/og-image.jpg"] },
   icons: { icon: "/icon.svg", apple: "/apple-touch-icon.png" },

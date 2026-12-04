@@ -27,7 +27,7 @@ export default function Recognition() {
           <div className="sec-head">
             <div>
               <Eyebrow light>Recognition</Eyebrow>
-              <h2 id="recog-title" className="h2"><Split text="Made to be seen." italic={["seen."]} /></h2>
+              <h2 id="recog-title" className="h2"><Split text="Made to be seen." /></h2>
               <p className="recog__lead" data-reveal="up">Reda’s documentaries have travelled to festivals and screenings — Gharq to three, Crossroads to the Indian Panorama of the CMS International Children’s Film Festival.</p>
             </div>
             <dl className="stats" data-reveal="stagger">

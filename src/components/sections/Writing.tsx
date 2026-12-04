@@ -14,7 +14,7 @@ export default function Writing() {
         <div className="sec-head">
           <div>
             <Eyebrow>Writing · ETBrandEquity · Jan 2022 – Jan 2023</Eyebrow>
-            <h2 id="writing-title" className="h2"><Split text="Notes from the newsroom." italic={["newsroom."]} /></h2>
+            <h2 id="writing-title" className="h2"><Split text="Notes from the newsroom." /></h2>
           </div>
           <div className="sec-head__side" data-reveal="up">
             <p>For a year at Brand Equity by The Economic Times (Times Internet), Reda reported on marketing, advertising and the business landscape of brands — from royal-themed campaigns to the economics of a blue tick.</p>

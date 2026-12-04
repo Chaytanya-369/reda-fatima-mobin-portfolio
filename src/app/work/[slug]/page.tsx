@@ -93,7 +93,7 @@ export default async function CaseStudy({ params }: Params) {
             </div>
             <figcaption className="poster__cap">
               <span className="poster__title">{p.title}</span>
-              <span className="mono-cap">{cat} · Reda Fatima Mobin</span>
+              <span className="mono-cap">{cat} · Reda Fatma Mobin</span>
             </figcaption>
           </figure>
 

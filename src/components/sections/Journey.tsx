@@ -19,7 +19,7 @@ export default function Journey() {
       <div className="wrap journey__grid">
         <div className="journey__head">
           <Eyebrow>Journey</Eyebrow>
-          <h2 id="journey-title" className="h2"><Split text="The story so far." italic={["so", "far."]} /></h2>
+          <h2 id="journey-title" className="h2"><Split text="The story so far." /></h2>
           <p className="journey__note" data-reveal="up">Told in screenplay format. Every scene is from her portfolio.</p>
         </div>
 

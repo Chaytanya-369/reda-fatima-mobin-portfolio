@@ -1,9 +1,9 @@
-# Reda Fatima Mobin — Portfolio
+# Reda Fatma Mobin — Portfolio
 
-A cinematic, editorial portfolio for filmmaker, screenwriter and creative strategist **Reda Fatima Mobin**.
+A cinematic, editorial portfolio for filmmaker, screenwriter and creative strategist **Reda Fatma Mobin**.
 Concept: **“Stories that stay.”** Hero line: *“Making sense of the world, one frame at a time.”*
 
-All facts on the site come from `Reda Fatma Mobin Portfolio.pdf`, its embedded links, and pages verified online (the YouTube trailer and the ETBrandEquity articles). Nothing is invented. The PDF spells her name “Reda Fatma Mobin”; the site uses **Reda Fatima Mobin** everywhere except her ETBrandEquity byline and the LinkedIn URL, which are kept as published.
+All facts on the site come from `Reda Fatma Mobin Portfolio.pdf`, its embedded links, and pages verified online (the YouTube trailer and the ETBrandEquity articles). Nothing is invented. Her name is spelled **Reda Fatma Mobin** everywhere, matching the PDF, her ETBrandEquity byline and her LinkedIn URL.
 
 ---
 

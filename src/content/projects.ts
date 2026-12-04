@@ -67,7 +67,7 @@ export const projects: Project[] = [
       "Official Selection — Nagpur Film Festival",
       "Selected & screened — India Doc Project, with NIV Art Centre, Delhi",
     ],
-    credit: "An AJK MCRC Production. A film by Adarsh Sinha, Aliza Shafiq, E. Jasmine, Intekhab Alam Warsi, Mohd. Romaan Arora, Reda Fatima Mobin, Sadaf Khan and Sameer Khan.",
+    credit: "An AJK MCRC Production. A film by Adarsh Sinha, Aliza Shafiq, E. Jasmine, Intekhab Alam Warsi, Mohd. Romaan Arora, Reda Fatma Mobin, Sadaf Khan and Sameer Khan.",
     links: [{ label: "Watch the trailer on YouTube", href: "https://www.youtube.com/watch?v=dfrVc6EV4Mw" }],
     blocks: [
       { type: "lead", text: "Gharq follows the lives of three divers who retrieve dead bodies from the river Yamuna. These men give closure to the families of the dead, yet have themselves been left stranded — ousted by their families and by society at large, their only solace being each other." },
@@ -97,7 +97,7 @@ export const projects: Project[] = [
     cover: { id: "crossroads-stretch", alt: "Silhouette of a young woman stretching against a low setting sun over a sports ground" },
     accent: "#e6a35f",
     recognition: ["Official Selection — 14th CMS International Children’s Film Festival, ‘Indian Panorama’ section"],
-    credit: "A film by Adarsh Sinha, Aliza Shafiq, E. Jasmine, Intekhab Alam Warsi, Reda Fatima Mobin, Sadaf Khan and Sameer Khan.",
+    credit: "A film by Adarsh Sinha, Aliza Shafiq, E. Jasmine, Intekhab Alam Warsi, Reda Fatma Mobin, Sadaf Khan and Sameer Khan.",
     links: [{ label: "Request a screening link", href: "mailto:redafatmamobin@gmail.com?subject=Screening%20request%3A%20Crossroads", note: "The full film is shared privately on request." }],
     privateLinks: ["https://drive.google.com/file/d/1WyoTxJOSv7QHj-Q_maUI1tB5HW90ZvZe/view?usp=drive_link"],
     blocks: [

@@ -8,11 +8,11 @@ export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3
 export const FORM_ENDPOINT = process.env.NEXT_PUBLIC_FORM_ENDPOINT || "";
 
 export const site = {
-  name: "Reda Fatima Mobin",
+  name: "Reda Fatma Mobin",
   shortName: "Reda",
-  title: "Reda Fatima Mobin | Filmmaker, Screenwriter & Creative Strategist",
+  title: "Reda Fatma Mobin | Filmmaker, Screenwriter & Creative Strategist",
   description:
-    "Explore the creative portfolio of Reda Fatima Mobin, showcasing documentary filmmaking, screenwriting, direction, photography, journalism, and digital media strategy.",
+    "Explore the creative portfolio of Reda Fatma Mobin, showcasing documentary filmmaking, screenwriting, direction, photography, journalism, and digital media strategy.",
   concept: "Stories that stay.",
   headline: "Making sense of the world, one frame at a time.",
   positioning: ["A filmmaker’s eye.", "A storyteller’s mind.", "A strategist’s perspective."],

@@ -12,7 +12,7 @@ export default function About() {
         <figure className="screen" data-reveal="up">
           <div className="screen__bar" aria-hidden="true">
             <span className="rec"><i /> REC</span>
-            <span>Reda Fatima Mobin — Showreel</span>
+            <span>Reda Fatma Mobin — Showreel</span>
             <span className="tc">01:00:12:04</span>
           </div>
           <div className="screen__stage">
@@ -29,7 +29,7 @@ export default function About() {
             <Eyebrow>Meet Reda</Eyebrow>
             <figure className="about__portraits">
               <div className="about__portrait" data-reveal="image">
-                <Img id="portrait-gallery" alt="Reda Fatima Mobin standing in a gallery beside an abstract painting, wearing a long dark coat" sizes="(max-width: 900px) 60vw, 26vw" />
+                <Img id="portrait-gallery" alt="Reda Fatma Mobin standing in a gallery beside an abstract painting, wearing a long dark coat" sizes="(max-width: 900px) 60vw, 26vw" />
               </div>
               <div className="about__portrait about__portrait--inset" data-reveal="image" data-delay="0.15">
                 <Img id="portrait-camera" alt="Reda behind a Panasonic broadcast camera on a tripod, framing a shot outdoors" sizes="(max-width: 900px) 40vw, 14vw" />
@@ -39,9 +39,9 @@ export default function About() {
           </div>
 
           <div className="about__main">
-            <h2 id="about-title" className="h2"><Split text="Trained as an engineer. Drawn to stories." italic={["stories."]} /></h2>
+            <h2 id="about-title" className="h2"><Split text="Trained as an engineer. Drawn to stories." /></h2>
             <p className="about__lead" data-reveal="up">
-              Reda Fatima Mobin is a filmmaker, screenwriter and content strategist — currently an Assistant Manager in Marketing &amp; Communications at the Indian School of Business.
+              Reda Fatma Mobin is a filmmaker, screenwriter and content strategist — currently an Assistant Manager in Marketing &amp; Communications at the Indian School of Business.
             </p>
             <div className="about__body" data-reveal="stagger">
               <p>Driven by a passion for both the arts and STEM, she moved from Electronics and Communication Engineering to study Mass Communication at AJK MCRC, Jamia Millia Islamia.</p>

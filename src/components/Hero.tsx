@@ -1,6 +1,6 @@
 "use client";
 import Link from "next/link";
-import { useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import Img from "./Img";
 import { heroReel } from "@/content/site";
@@ -14,6 +14,8 @@ export default function Hero() {
   const root = useRef<HTMLElement>(null);
   const tc = useRef<HTMLSpanElement>(null);
   const [i, setI] = useState(0);
+  const [prev, setPrev] = useState(-1); // outgoing still stays visible underneath while the next one fades in
+  const iRef = useRef(0);
   const [hold, setHold] = useState(false); // pause rotation while a film is hovered/focused
   const [paused, setPaused] = useState(false);
 
@@ -31,6 +33,20 @@ export default function Hero() {
     return () => ctx.revert();
   }, []);
 
+  /** Switch stills only once the next image is decoded, so the crossfade never shows a half-painted frame. */
+  const go = useCallback((n: number) => {
+    if (n === iRef.current) return;
+    const img = root.current?.querySelectorAll<HTMLImageElement>(".hero__slide img")[n];
+    const commit = () => {
+      if (n === iRef.current) return;
+      setPrev(iRef.current);
+      iRef.current = n;
+      setI(n);
+    };
+    if (img?.decode) img.decode().then(commit, commit);
+    else commit();
+  }, []);
+
   // Rotate stills while the hero is visible.
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) { setPaused(true); return; }
@@ -38,9 +54,9 @@ export default function Hero() {
     let visible = true;
     const io = new IntersectionObserver(([e]) => (visible = e.isIntersecting));
     if (root.current) io.observe(root.current);
-    const id = setInterval(() => { if (visible) setI((x) => (x + 1) % heroReel.length); }, 5200);
+    const id = setInterval(() => { if (visible) go((iRef.current + 1) % heroReel.length); }, 5200);
     return () => { clearInterval(id); io.disconnect(); };
-  }, [paused, hold]);
+  }, [paused, hold, go]);
 
   // Running timecode (decorative).
   useEffect(() => {
@@ -58,7 +74,7 @@ export default function Hero() {
 
   const showFilm = (slug: string) => {
     const k = heroReel.findIndex((r) => r.slug === slug);
-    if (k >= 0) { setI(k); setHold(true); }
+    if (k >= 0) { go(k); setHold(true); }
   };
   const cur = heroReel[i];
 
@@ -66,7 +82,7 @@ export default function Hero() {
     <section className="hero" id="top" ref={root} data-hero tabIndex={-1} aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
         {heroReel.map((r, k) => (
-          <div key={r.id} className={`hero__slide ${k === i ? "is-active" : ""}`}>
+          <div key={r.id} className={`hero__slide${k === i ? " is-active" : k === prev ? " is-leaving" : ""}`}>
             <Img id={r.id} alt="" sizes="100vw" priority={k === 0} fill />
           </div>
         ))}
@@ -83,14 +99,14 @@ export default function Hero() {
 
         <div className="hero__main">
           <div className="hero__copy">
-            <p className="hero__kicker hero__fade">Reda Fatima Mobin — Filmmaker · Screenwriter · Creative Strategist</p>
+            <p className="hero__kicker hero__fade">Reda Fatma Mobin — Filmmaker · Screenwriter · Creative Strategist</p>
             <h1 className="hero__title" id="hero-title" data-reveal="split">
               <span className="w"><span className="wi">Stories</span></span>{" "}
               <span className="w"><span className="wi">that</span></span>{" "}
-              <span className="w"><span className="wi it">stay.</span></span>
+              <span className="w"><span className="wi">stay.</span></span>
             </h1>
             <p className="hero__lead hero__fade">
-              Reda Fatima Mobin researches, writes, directs and shoots — documentaries, fiction and photo stories — and leads organic content for ISB Admissions.
+              Reda Fatma Mobin researches, writes, directs and shoots — documentaries, fiction and photo stories — and leads organic content for ISB Admissions.
             </p>
             <div className="hero__ctas hero__fade">
               <Link href="/work/gharq/" className="btn btn--red">Watch the Gharq trailer <span className="btn__icon" aria-hidden="true">▸</span></Link>

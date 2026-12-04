@@ -97,7 +97,7 @@ if (fs.existsSync(share)) {
   const svg = Buffer.from(`<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg">
     <defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0.35" stop-color="#110f0e" stop-opacity="0"/><stop offset="1" stop-color="#110f0e" stop-opacity="0.92"/></linearGradient></defs>
     <rect width="1200" height="630" fill="url(#g)"/>
-    <text x="64" y="470" font-family="Georgia, 'Times New Roman', serif" font-size="96" fill="#f1ebe2">Reda Fatima Mobin</text>
+    <text x="64" y="470" font-family="Georgia, 'Times New Roman', serif" font-size="96" fill="#f1ebe2">Reda Fatma Mobin</text>
     <text x="68" y="540" font-family="Helvetica, Arial, sans-serif" font-size="24" letter-spacing="5" fill="#e0916b">FILMMAKER · SCREENWRITER · CREATIVE STRATEGIST</text>
   </svg>`);
   await sharp(bg).composite([{ input: svg }]).jpeg({ quality: 84 }).toFile(path.join(pub, "og-image.jpg"));

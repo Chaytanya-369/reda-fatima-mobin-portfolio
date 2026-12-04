@@ -64,7 +64,7 @@ export default function NowShowing() {
       <div className="wrap showing__head">
         <div>
           <Eyebrow light>Selected work</Eyebrow>
-          <h2 id="work-title" className="h2"><Split text="Now showing" italic={["showing"]} /></h2>
+          <h2 id="work-title" className="h2"><Split text="Now showing" /></h2>
         </div>
         <Link href="/#index" className="textlink-mono">All projects ({projects.length}) <span aria-hidden="true">▸</span></Link>
       </div>

@@ -22,7 +22,7 @@ export default function Work() {
           <div className="sec-head">
             <div>
               <Eyebrow>Disciplines</Eyebrow>
-              <h2 className="h2"><Split text="Seven ways to tell a story." italic={["story."]} /></h2>
+              <h2 className="h2"><Split text="Seven ways to tell a story." /></h2>
             </div>
             <div className="sec-head__side" data-reveal="up">
               <p>From documentary to the newsroom — every project sits in one of seven categories. Pick a slate to open the index.</p>
@@ -63,7 +63,7 @@ export default function Work() {
           <div className="assoc__grid">
             <div className="assoc__copy">
               <Eyebrow light>In association with</Eyebrow>
-              <h2 className="h2"><Split text="Where the work gets made." italic={["made."]} /></h2>
+              <h2 className="h2"><Split text="Where the work gets made." /></h2>
               <p className="assoc__statement" data-reveal="up">
                 Content, told on a deadline. Reda leads organic content strategy for ISB Admissions — and shoots and edits <strong>around 70%</strong> of what goes live herself.
               </p>

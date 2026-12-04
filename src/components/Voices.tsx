@@ -22,7 +22,7 @@ export default function Voices() {
         <div className="sec-head">
           <div>
             <Eyebrow>Voices from the films</Eyebrow>
-            <h2 id="voices-title" className="h2"><Split text="In their own words." italic={["words."]} /></h2>
+            <h2 id="voices-title" className="h2"><Split text="In their own words." /></h2>
           </div>
           <div className="voices__nav">
             <span className="mono-cap" aria-hidden="true">{String(i + 1).padStart(2, "0")} / {String(voices.length).padStart(2, "0")}</span>
