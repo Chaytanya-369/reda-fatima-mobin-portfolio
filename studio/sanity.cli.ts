@@ -2,9 +2,10 @@ import { defineCliConfig } from "sanity/cli";
 
 export default defineCliConfig({
   api: {
-    projectId: process.env.SANITY_STUDIO_PROJECT_ID || "your-project-id",
+    projectId: process.env.SANITY_STUDIO_PROJECT_ID || "a8totkq4",
     dataset: process.env.SANITY_STUDIO_DATASET || "production",
   },
-  // Hosted Studio address: https://<studioHost>.sanity.studio (chosen on first `npm run deploy` if empty).
-  studioHost: process.env.SANITY_STUDIO_HOSTNAME || undefined,
+  // Hosted Studio address: https://reda-fatma-mobin.sanity.studio
+  studioHost: "reda-fatma-mobin",
+  deployment: { appId: "xucp1bqwmffmw1lvibyoli50" },
 });

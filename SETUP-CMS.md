@@ -48,7 +48,7 @@ Check it locally: `npm run dev` in `studio/` opens the Studio at http://localhos
 cd studio
 npm run deploy
 ```
-Choose a name, e.g. `reda-portfolio` → the Studio is at `https://reda-portfolio.sanity.studio`.
+Choose a name, The Studio is at `https://reda-fatma-mobin.sanity.studio` (set in `studio/sanity.cli.ts`; `reda-portfolio` was taken).
 Then sanity.io/manage → project → **Members** → Invite → her email, role **Editor**.
 
 ## 4. Automatic publishing

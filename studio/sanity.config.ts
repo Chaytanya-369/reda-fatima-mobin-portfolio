@@ -2,7 +2,7 @@ import { defineConfig } from "sanity";
 import { structureTool } from "sanity/structure";
 import { schemaTypes, singletons } from "./schemaTypes";
 
-const projectId = process.env.SANITY_STUDIO_PROJECT_ID || "your-project-id";
+const projectId = process.env.SANITY_STUDIO_PROJECT_ID || "a8totkq4";
 const dataset = process.env.SANITY_STUDIO_DATASET || "production";
 
 export default defineConfig({

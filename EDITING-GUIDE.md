@@ -1,6 +1,6 @@
 # Editing your portfolio
 
-You edit the site at your Studio address (e.g. `https://reda-portfolio.sanity.studio`),
+You edit the site at your Studio address (**https://reda-fatma-mobin.sanity.studio**),
 signed in with the account you were invited with.
 
 ## The basics
