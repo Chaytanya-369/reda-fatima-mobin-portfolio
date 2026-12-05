@@ -6,13 +6,15 @@
  * `featured` = shown in the portfolio PDF; `exclusive` = marked "Exclusive" there.
  * The author page has a "Load more" control, so older pieces may exist beyond these 20.
  */
+import { cms } from "./cms";
+
 export type Article = { title: string; url: string; date: string; section: string; featured?: boolean; exclusive?: boolean };
 
 const BE = "https://brandequity.economictimes.indiatimes.com/news";
 
-export const authorPage = "https://brandequity.economictimes.indiatimes.com/author/479257094/reda-fatma-mobin";
+export const authorPage = cms.authorPage || "https://brandequity.economictimes.indiatimes.com/author/479257094/reda-fatma-mobin";
 
-export const articles: Article[] = [
+export const localArticles: Article[] = [
   { title: "Why QR codes are the new favourite tool of advertisers", url: `${BE}/marketing/why-qr-codes-are-the-new-favourite-tool-of-advertisers-/96352835`, date: "2022-12-20", section: "Marketing", featured: true, exclusive: true },
   { title: "Hansal Mehta calls latest Dream11 ad “disgusting”; stirs debate on freedom of expression", url: `${BE}/research/advertising/hansal-mehta-calls-latest-dream11-ad-disgusting-stirs-debate-on-freedom-of-expression/96147360`, date: "2022-12-11", section: "Advertising", featured: true },
   { title: "Dhara and the kid who loved jalebis", url: `${BE}/research/advertising/dhara-and-the-kid-who-loved-jalebis/95778391`, date: "2022-11-26", section: "Advertising", featured: true, exclusive: true },
@@ -34,6 +36,8 @@ export const articles: Article[] = [
   { title: "Use data to extract signal from the noise: Gonzalo Garcia Villanueva, GfK", url: `${BE}/digital/use-data-to-extract-signal-from-the-noise-gonzalo-garcia-villanueva-gfk/93368793`, date: "2022-08-08", section: "Digital" },
   { title: "Google’s Asian owned label: A bad idea?", url: `${BE}/digital/be-comments-googles-asian-owned-label-a-bad-idea/93404488`, date: "2022-08-07", section: "Digital" },
 ];
+/** Newest first. */
+export const articles: Article[] = cms.articles?.length ? cms.articles : localArticles;
 
 export const fmtDate = (iso: string) =>
   new Date(iso + "T00:00:00").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });

@@ -2,6 +2,8 @@ import Link from "next/link";
 import Split from "../Split";
 import Eyebrow from "../Eyebrow";
 import { articles, authorPage, fmtDate } from "@/content/writing";
+import { copy } from "@/content/copy";
+import Rich from "../Rich";
 
 export default function Writing() {
   const featured = articles.filter((a) => a.featured);
@@ -14,10 +16,10 @@ export default function Writing() {
         <div className="sec-head">
           <div>
             <Eyebrow>Writing · ETBrandEquity · Jan 2022 – Jan 2023</Eyebrow>
-            <h2 id="writing-title" className="h2"><Split text="Notes from the newsroom." /></h2>
+            <h2 id="writing-title" className="h2"><Split text={copy.writing.heading} /></h2>
           </div>
           <div className="sec-head__side" data-reveal="up">
-            <p>For a year at Brand Equity by The Economic Times (Times Internet), Reda reported on marketing, advertising and the business landscape of brands — from royal-themed campaigns to the economics of a blue tick.</p>
+            <p><Rich text={copy.writing.intro} /></p>
             <div className="btn-row">
               <Link href="/work/etbrandequity/" className="btn btn--ink">All {articles.length} articles <span className="btn__icon" aria-hidden="true">▸</span></Link>
               <a href={authorPage} target="_blank" rel="noopener noreferrer" className="btn btn--line">Author page <span className="btn__icon" aria-hidden="true">↗</span><span className="sr-only">(opens in a new tab)</span></a>

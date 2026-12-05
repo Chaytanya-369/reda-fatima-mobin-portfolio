@@ -5,6 +5,7 @@ import { gsap } from "gsap";
 import Split from "./Split";
 import Eyebrow from "./Eyebrow";
 import { projects, categories, type CategoryKey } from "@/content/projects";
+import { copy } from "@/content/copy";
 import { getMedia, fallbackSrc } from "@/lib/media";
 import { scrollToEl } from "./SmoothScroll";
 
@@ -61,7 +62,7 @@ export default function WorkIndex() {
         <div className="sec-head">
           <div>
             <Eyebrow light>Index — the complete directory</Eyebrow>
-            <h2 id="index-title" className="h2"><Split text="The index" /> <sup className="index__count">({projects.length})</sup></h2>
+            <h2 id="index-title" className="h2"><Split text={copy.index.heading} /> <sup className="index__count">({projects.length})</sup></h2>
           </div>
           <div className="chips" role="group" aria-label="Filter work by category">
             <button className="chip" aria-pressed={filter === "all"} onClick={() => setFilter("all")}>All</button>

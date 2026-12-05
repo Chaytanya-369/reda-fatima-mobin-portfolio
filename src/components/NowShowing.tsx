@@ -7,17 +7,9 @@ import Img from "./Img";
 import Split from "./Split";
 import Eyebrow from "./Eyebrow";
 import { projects } from "@/content/projects";
+import { copy } from "@/content/copy";
 
 /** Frame image per film (wide, high-resolution where available). */
-const frameImg: Record<string, string> = {
-  gharq: "gharq-boat",
-  crossroads: "crossroads-stretch",
-  fitoor: "fitoor-turban",
-  "on-the-loose": "otl-park",
-  saayah: "saayah-still",
-  abhaav: "photo-hands",
-};
-
 const films = projects.filter((p) => p.act === "storyteller");
 
 /**
@@ -64,7 +56,7 @@ export default function NowShowing() {
       <div className="wrap showing__head">
         <div>
           <Eyebrow light>Selected work</Eyebrow>
-          <h2 id="work-title" className="h2"><Split text="Now showing" /></h2>
+          <h2 id="work-title" className="h2"><Split text={copy.nowShowing.heading} /></h2>
         </div>
         <Link href="/#index" className="textlink-mono">All projects ({projects.length}) <span aria-hidden="true">▸</span></Link>
       </div>
@@ -74,7 +66,7 @@ export default function NowShowing() {
           <li key={p.slug} className={`frame ${k === active ? "is-active" : ""}`} style={{ ["--accent" as string]: p.accent }}>
             <Link href={`/work/${p.slug}/`} className="frame__link" data-cursor="View">
               <span className="frame__gate">
-                <Img id={frameImg[p.slug]} alt={p.cover.alt} sizes="(max-width: 1023px) 80vw, 40vw" fill />
+                <Img id={p.cover.id} alt={p.cover.alt} sizes="(max-width: 1023px) 80vw, 40vw" fill />
                 <span className="frame__edge" aria-hidden="true">{p.n} · {p.title.toUpperCase()} · RFM</span>
               </span>
               {/* Shown when the strip is not pinned (mobile, reduced motion). */}

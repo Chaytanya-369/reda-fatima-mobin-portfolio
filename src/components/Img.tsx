@@ -29,7 +29,7 @@ export default function Img({ id, alt, sizes = "100vw", className, priority, pos
         loading={priority ? "eager" : "lazy"}
         decoding={priority ? "sync" : "async"}
         fetchPriority={priority ? "high" : undefined}
-        style={position ? { objectPosition: position } : undefined}
+        style={position || e.position ? { objectPosition: position ?? e.position } : undefined}
       />
     </picture>
   );

@@ -5,6 +5,11 @@ Concept: **“Stories that stay.”** Hero line: *“Making sense of the world, 
 
 All facts on the site come from `Reda Fatma Mobin Portfolio.pdf`, its embedded links, and pages verified online (the YouTube trailer and the ETBrandEquity articles). Nothing is invented. Her name is spelled **Reda Fatma Mobin** everywhere, matching the PDF, her ETBrandEquity byline and her LinkedIn URL.
 
+**Content editing:** text and images are editable in Sanity Studio (`studio/`). Each build pulls the
+published content (`scripts/sync-cms.mjs`); without Sanity configured, the built-in content in
+`src/content/*.ts` is used. Setup and automatic deployment to Hostinger: [SETUP-CMS.md](SETUP-CMS.md).
+Guide for Reda: [EDITING-GUIDE.md](EDITING-GUIDE.md).
+
 ---
 
 ## 1. Quick start

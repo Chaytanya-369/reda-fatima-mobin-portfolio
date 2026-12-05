@@ -5,6 +5,8 @@ import Eyebrow from "../Eyebrow";
 import NowShowing from "../NowShowing";
 import { projects, categories } from "@/content/projects";
 import { organisations } from "@/content/site";
+import { copy } from "@/content/copy";
+import Rich from "../Rich";
 
 export default function Work() {
   const strategy = projects.filter((p) => p.act === "strategist");
@@ -22,10 +24,10 @@ export default function Work() {
           <div className="sec-head">
             <div>
               <Eyebrow>Disciplines</Eyebrow>
-              <h2 className="h2"><Split text="Seven ways to tell a story." /></h2>
+              <h2 className="h2"><Split text={copy.disciplines.heading} /></h2>
             </div>
             <div className="sec-head__side" data-reveal="up">
-              <p>From documentary to the newsroom — every project sits in one of seven categories. Pick a slate to open the index.</p>
+              <p><Rich text={copy.disciplines.intro} /></p>
               <Link href="/#index" className="btn btn--ink">Open the index <span className="btn__icon" aria-hidden="true">▸</span></Link>
             </div>
           </div>
@@ -63,10 +65,8 @@ export default function Work() {
           <div className="assoc__grid">
             <div className="assoc__copy">
               <Eyebrow light>In association with</Eyebrow>
-              <h2 className="h2"><Split text="Where the work gets made." /></h2>
-              <p className="assoc__statement" data-reveal="up">
-                Content, told on a deadline. Reda leads organic content strategy for ISB Admissions — and shoots and edits <strong>around 70%</strong> of what goes live herself.
-              </p>
+              <h2 className="h2"><Split text={copy.association.heading} /></h2>
+              <p className="assoc__statement" data-reveal="up"><Rich text={copy.association.statement} /></p>
             </div>
             <div className="roll" aria-label="Organisations">
               <ul className="roll__track">

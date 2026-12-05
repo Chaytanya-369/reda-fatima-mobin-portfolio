@@ -4,14 +4,10 @@ import Laurel from "../Laurel";
 import Voices from "../Voices";
 import { projects } from "@/content/projects";
 import { articles } from "@/content/writing";
+import { laurels } from "@/content/laurels";
+import { copy } from "@/content/copy";
+import Rich from "../Rich";
 
-/** Only selections documented in the portfolio. */
-export const laurels = [
-  { festival: "Janakpur International Film Festival", role: "Official Selection", film: "Gharq" },
-  { festival: "Nagpur Film Festival", role: "Official Selection", film: "Gharq" },
-  { festival: "India Doc Project × NIV Art Centre", role: "Selected & Screened", film: "Gharq" },
-  { festival: "14th CMS International Children’s Film Festival", role: "Indian Panorama", film: "Crossroads" },
-];
 
 export default function Recognition() {
   const stats = [
@@ -27,8 +23,8 @@ export default function Recognition() {
           <div className="sec-head">
             <div>
               <Eyebrow light>Recognition</Eyebrow>
-              <h2 id="recog-title" className="h2"><Split text="Made to be seen." /></h2>
-              <p className="recog__lead" data-reveal="up">Reda’s documentaries have travelled to festivals and screenings — Gharq to three, Crossroads to the Indian Panorama of the CMS International Children’s Film Festival.</p>
+              <h2 id="recog-title" className="h2"><Split text={copy.recognition.heading} /></h2>
+              <p className="recog__lead" data-reveal="up"><Rich text={copy.recognition.lead} /></p>
             </div>
             <dl className="stats" data-reveal="stagger">
               {stats.map((s) => (
@@ -37,7 +33,7 @@ export default function Recognition() {
             </dl>
           </div>
           <ul className="laurels" data-reveal="stagger">
-            {laurels.map((l) => <li key={l.festival}><Laurel {...l} /></li>)}
+            {laurels.map((l, i) => <li key={i}><Laurel {...l} /></li>)}
           </ul>
         </div>
       </section>

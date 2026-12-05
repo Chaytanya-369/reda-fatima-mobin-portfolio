@@ -6,6 +6,7 @@
  */
 
 import { articles, authorPage } from "./writing";
+import { cms } from "./cms";
 
 export type MediaRef = { id: string; alt: string; caption?: string };
 
@@ -41,6 +42,10 @@ export type Project = {
   summary: string;
   role: string[];
   cover: MediaRef;
+  /** Wide still behind the case-study title (films only). */
+  backdrop?: MediaRef;
+  /** Real poster for the case-study poster slot (defaults to the cover). */
+  poster?: MediaRef;
   accent: string;
   recognition?: string[];
   credit?: string;
@@ -50,7 +55,7 @@ export type Project = {
   blocks: Block[];
 };
 
-export const projects: Project[] = [
+export const localProjects: Project[] = [
   {
     slug: "gharq",
     n: "01",
@@ -61,6 +66,8 @@ export const projects: Project[] = [
     summary: "Three divers who pull the dead from the Yamuna give closure to grieving families — while living cut off from their own.",
     role: ["Research", "Narrative", "Sound Design", "Transcription"],
     cover: { id: "gharq-boat", alt: "A lone boatman poles a small boat across the dark, still water of the Yamuna" },
+    backdrop: { id: "gharq-diver", alt: "" },
+    poster: { id: "gharq-poster", alt: "Gharq film poster: a young man stands in a boat on the Yamuna, with festival laurels for Janakpur and Nagpur" },
     accent: "#9fb3a6",
     recognition: [
       "Official Selection — Janakpur International Film Festival",
@@ -95,6 +102,7 @@ export const projects: Project[] = [
     summary: "Sania, a university basketball player, confronts institutionalised gender bias in sport — and comes out resilient.",
     role: ["Filmmaker (team film)"],
     cover: { id: "crossroads-stretch", alt: "Silhouette of a young woman stretching against a low setting sun over a sports ground" },
+    backdrop: { id: "crossroads-stretch", alt: "" },
     accent: "#e6a35f",
     recognition: ["Official Selection — 14th CMS International Children’s Film Festival, ‘Indian Panorama’ section"],
     credit: "A film by Adarsh Sinha, Aliza Shafiq, E. Jasmine, Intekhab Alam Warsi, Reda Fatma Mobin, Sadaf Khan and Sameer Khan.",
@@ -122,6 +130,7 @@ export const projects: Project[] = [
     summary: "An immersive retelling of the age-old tale of Mirza–Sahiba, told entirely through still photographs.",
     role: ["Scripting", "Storyboarding", "Dialogues", "Photography", "Direction"],
     cover: { id: "fitoor-turban", alt: "A frightened young woman between two men in red turbans, lit in deep red" },
+    backdrop: { id: "fitoor-turban", alt: "" },
     accent: "#e2614a",
     links: [{ label: "Watch Fitoor on Instagram", href: "https://www.instagram.com/reel/Cwk98gJhmFi/" }],
     blocks: [
@@ -145,6 +154,7 @@ export const projects: Project[] = [
     summary: "A man slips into a parallel dimension where he becomes invisible — a music video about constant surveillance.",
     role: ["Ideation", "Storyboarding", "Direction", "Editing"],
     cover: { id: "otl-park", alt: "A young couple sits back to back on a lawn, the woman holding up a book" },
+    backdrop: { id: "otl-highfive", alt: "" },
     accent: "#a9c48a",
     links: [{ label: "Request a screening link", href: "mailto:redafatmamobin@gmail.com?subject=Screening%20request%3A%20On%20The%20Loose", note: "The full film is shared privately on request." }],
     privateLinks: ["https://drive.google.com/file/d/1xbvVeYQTnBp3pyfXre7LLtwiJ5jw9jXn/view?usp=drive_link"],
@@ -168,6 +178,7 @@ export const projects: Project[] = [
     summary: "The second episode of an anthology adapted from “Before the Coffee Gets Cold” — written and directed by Reda.",
     role: ["Screenplay", "Direction"],
     cover: { id: "saayah-still", alt: "Two men face each other across a café table in warm, low light" },
+    backdrop: { id: "saayah-still", alt: "" },
     accent: "#c9a46a",
     links: [{ label: "Request a screening link", href: "mailto:redafatmamobin@gmail.com?subject=Screening%20request%3A%20Saayah", note: "The full film is shared privately on request." }],
     privateLinks: ["https://drive.google.com/file/d/1CHqJGXImazsDcUp0Bmk-fuGgy78LfbC-/view"],
@@ -190,6 +201,7 @@ export const projects: Project[] = [
     summary: "People, architecture and products, indoors and out — and Abhaav, one of Reda’s photo essays.",
     role: ["Photography"],
     cover: { id: "photo-hands", alt: "A woman with eyes closed as red-painted hands cradle her face" },
+    backdrop: { id: "photo-jewellery", alt: "" },
     accent: "#d9826a",
     links: [{ label: "View the Abhaav photo essay (Google Drive)", href: "https://drive.google.com/file/d/1IbTLr8oI87yr1EvvOUh3RaDXpjQFfLip/view?usp=sharing" }],
     blocks: [
@@ -303,6 +315,8 @@ export const projects: Project[] = [
     ],
   },
 ];
+
+export const projects: Project[] = cms.projects?.length ? cms.projects : localProjects;
 
 export const getProject = (slug: string) => projects.find((p) => p.slug === slug);
 export const nextProject = (slug: string) => {

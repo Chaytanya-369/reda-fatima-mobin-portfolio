@@ -10,3 +10,9 @@ next-env.d.ts
 
 # local diagnostics
 gcm-diagnose.log
+
+# Sanity CMS (generated at build time by scripts/sync-cms.mjs)
+src/content/cms.generated.json
+src/content/media.cms.generated.json
+public/media/cms/
+.cms-cache/

@@ -7,7 +7,7 @@ export default function Footer() {
       <div className="wrap">
         <div className="footer__top">
           <div className="footer__brand">
-            <p className="mono-cap">Filmmaker · Screenwriter · Creative Strategist</p>
+            <p className="mono-cap">{site.tagline}</p>
             <p className="footer__name">{site.name}</p>
             <p className="footer__concept">{site.concept}</p>
           </div>

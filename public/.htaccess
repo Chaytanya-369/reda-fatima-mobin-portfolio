@@ -1,0 +1,19 @@
+# Hostinger (Apache/LiteSpeed) settings for the static export in /out.
+
+# Custom "page not found" page.
+ErrorDocument 404 /404.html
+
+# Serve modern image formats and the router's prefetch files with the right types.
+AddType image/avif .avif
+AddType image/webp .webp
+AddType text/plain .txt
+
+# Cache images and build files for 30 days; HTML always revalidates so edits show up straight away.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(avif|webp|jpg|png|svg|woff2|js|css)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>

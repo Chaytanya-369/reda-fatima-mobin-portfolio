@@ -5,6 +5,8 @@ import Split from "../Split";
 import Eyebrow from "../Eyebrow";
 import Lightbox from "../Lightbox";
 import { photographs, abhaav } from "@/content/photography";
+import { copy } from "@/content/copy";
+import Rich from "../Rich";
 
 export default function Photography() {
   const [open, setOpen] = useState<number | null>(null);
@@ -15,19 +17,19 @@ export default function Photography() {
         <div className="sec-head">
           <div>
             <Eyebrow light>Photography</Eyebrow>
-            <h2 id="photo-title" className="h2"><Split text="Frames, held still." /></h2>
+            <h2 id="photo-title" className="h2"><Split text={copy.photography.heading} /></h2>
           </div>
           <div className="sec-head__side" data-reveal="up">
-            <p>People, architecture and products — indoors and out. Frames from <em>Fitoor</em>, a story told entirely in still photographs, sit alongside portrait and product work.</p>
+            <p><Rich text={copy.photography.intro} /></p>
             <a href={abhaav.href} target="_blank" rel="noopener noreferrer" className="btn btn--ghost">
-              View the Abhaav photo essay <span className="btn__icon" aria-hidden="true">↗</span><span className="sr-only">(opens Google Drive in a new tab)</span>
+              {abhaav.label.toLowerCase() === "photo essay" ? `View the ${abhaav.title} photo essay` : abhaav.label} <span className="btn__icon" aria-hidden="true">↗</span><span className="sr-only">(opens Google Drive in a new tab)</span>
             </a>
           </div>
         </div>
 
         <ul className="contact-sheet">
           {photographs.map((p, i) => (
-            <li key={p.id} className={`sheet sheet--${p.span}`}>
+            <li key={i} className={`sheet sheet--${p.span}`}>
               <p className="sheet__meta mono-cap" aria-hidden="true"><span>N° {String(i + 1).padStart(2, "0")}</span><span>{p.caption}</span></p>
               <button className="sheet__btn" onClick={() => setOpen(i)} data-cursor="Open" aria-label={`Open image: ${p.alt}`}>
                 <span className="sheet__img" data-reveal="image">

@@ -38,7 +38,7 @@ export default async function CaseStudy({ params }: Params) {
   const next = nextProject(p.slug);
   const cover = getMedia(p.cover.id);
   const cat = categories.find((c) => c.key === p.category)?.label;
-  const bg = backdrop[p.slug];
+  const bg = p.backdrop?.id;
   const lead = p.blocks.find((b) => b.type === "lead");
   const rest = p.blocks.filter((b) => b !== lead);
   const isFilm = p.act === "storyteller" && p.category !== "photography";
@@ -89,11 +89,11 @@ export default async function CaseStudy({ params }: Params) {
         <div className="wrap cs-sheet__grid">
           <figure className="poster">
             <div className="poster__img" data-reveal="image">
-              <Img id={posterImg[p.slug]?.id ?? p.cover.id} alt={posterImg[p.slug]?.alt ?? p.cover.alt} sizes="(max-width: 900px) 92vw, 40vw" priority={!bg} />
+              <Img id={p.poster?.id ?? p.cover.id} alt={p.poster?.alt ?? p.cover.alt} sizes="(max-width: 900px) 92vw, 40vw" priority={!bg} />
             </div>
             <figcaption className="poster__cap">
               <span className="poster__title">{p.title}</span>
-              <span className="mono-cap">{cat} · Reda Fatma Mobin</span>
+              <span className="mono-cap">{cat} · {site.name}</span>
             </figcaption>
           </figure>
 
@@ -157,7 +157,7 @@ export default async function CaseStudy({ params }: Params) {
 
       <Link href={`/work/${next.slug}/`} className="cs-next" data-cursor="Next" style={{ ["--accent" as string]: next.accent }}>
         <div className="cs-next__media" aria-hidden="true">
-          <Img id={backdrop[next.slug] ?? next.cover.id} alt="" sizes="100vw" fill />
+          <Img id={next.backdrop?.id ?? next.cover.id} alt="" sizes="100vw" fill />
         </div>
         <div className="cs-next__text wrap">
           <p className="mono-cap">Next project — {next.n}</p>
@@ -169,17 +169,3 @@ export default async function CaseStudy({ params }: Params) {
   );
 }
 
-/** Real posters, where one exists, take the poster slot. */
-const posterImg: Record<string, { id: string; alt: string }> = {
-  gharq: { id: "gharq-poster", alt: "Gharq film poster: a young man stands in a boat on the Yamuna, with festival laurels for Janakpur and Nagpur" },
-};
-
-/** Wide stills used behind the title card (films only; strategy work uses a plain title card). */
-const backdrop: Record<string, string> = {
-  gharq: "gharq-diver",
-  crossroads: "crossroads-stretch",
-  fitoor: "fitoor-turban",
-  "on-the-loose": "otl-highfive",
-  saayah: "saayah-still",
-  abhaav: "photo-jewellery",
-};

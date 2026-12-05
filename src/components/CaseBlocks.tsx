@@ -27,7 +27,7 @@ function Gallery({ b }: { b: Extract<Block, { type: "gallery" }> }) {
         <div className="g-filmstrip">
           <ul className="g-filmstrip__track" tabIndex={0} aria-label="Film stills, scroll horizontally">
             {items.map((m, i) => (
-              <li key={m.id}>
+              <li key={`${m.id}-${i}`}>
                 <span className="g-filmstrip__perf" aria-hidden="true" />
                 <Img id={m.id} alt={m.alt} sizes="(max-width: 700px) 80vw, 40vw" />
                 <span className="g-filmstrip__n label" aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
@@ -41,7 +41,7 @@ function Gallery({ b }: { b: Extract<Block, { type: "gallery" }> }) {
       inner = (
         <ol className="g-sequence">
           {items.map((m, i) => (
-            <li key={m.id} className={`g-sequence__item g-sequence__item--${i % 2 ? "r" : "l"}`}>
+            <li key={`${m.id}-${i}`} className={`g-sequence__item g-sequence__item--${i % 2 ? "r" : "l"}`}>
               <Figure m={m} sizes="(max-width: 900px) 92vw, 70vw" />
             </li>
           ))}
@@ -52,7 +52,7 @@ function Gallery({ b }: { b: Extract<Block, { type: "gallery" }> }) {
       inner = (
         <div className="g-surv">
           {items.map((m, i) => (
-            <div key={m.id} className={`g-surv__cam g-surv__cam--${i}`} data-reveal="image">
+            <div key={`${m.id}-${i}`} className={`g-surv__cam g-surv__cam--${i}`} data-reveal="image">
               <Img id={m.id} alt={m.alt} sizes="(max-width: 900px) 92vw, 50vw" fill />
               <span className="g-surv__hud" aria-hidden="true">
                 <span><i className="g-surv__dot" /> REC · CAM {String(i + 1).padStart(2, "0")}</span>
@@ -66,8 +66,8 @@ function Gallery({ b }: { b: Extract<Block, { type: "gallery" }> }) {
     case "phones":
       inner = (
         <div className="g-phones">
-          {items.map((m) => (
-            <div key={m.id} className="g-phones__device" data-reveal="up">
+          {items.map((m, i) => (
+            <div key={`${m.id}-${i}`} className="g-phones__device" data-reveal="up">
               <Img id={m.id} alt={m.alt} sizes="(max-width: 700px) 70vw, 30vw" />
             </div>
           ))}
@@ -77,22 +77,22 @@ function Gallery({ b }: { b: Extract<Block, { type: "gallery" }> }) {
     case "squares":
       inner = (
         <div className="g-squares" data-reveal="stagger">
-          {items.map((m) => <div key={m.id} className="g-squares__item"><Img id={m.id} alt={m.alt} sizes="(max-width: 700px) 46vw, 24vw" /></div>)}
+          {items.map((m, i) => <div key={`${m.id}-${i}`} className="g-squares__item"><Img id={m.id} alt={m.alt} sizes="(max-width: 700px) 46vw, 24vw" /></div>)}
         </div>
       );
       break;
     case "pair":
-      inner = <div className="g-pair">{items.map((m) => <Figure key={m.id} m={m} sizes="(max-width: 700px) 92vw, 44vw" />)}</div>;
+      inner = <div className="g-pair">{items.map((m, i) => <Figure key={`${m.id}-${i}`} m={m} sizes="(max-width: 700px) 92vw, 44vw" />)}</div>;
       break;
     case "full":
-      inner = <div className="g-full">{items.map((m) => <Figure key={m.id} m={m} sizes="100vw" />)}</div>;
+      inner = <div className="g-full">{items.map((m, i) => <Figure key={`${m.id}-${i}`} m={m} sizes="100vw" />)}</div>;
       break;
     default: {
       // mosaic — first item large, the rest stack beside it
       inner = (
         <div className="g-mosaic">
           {items.map((m, i) => (
-            <div key={m.id} className={`g-mosaic__item g-mosaic__item--${i}`} style={{ ["--r" as string]: ratio(m.id) }}>
+            <div key={`${m.id}-${i}`} className={`g-mosaic__item g-mosaic__item--${i}`} style={{ ["--r" as string]: ratio(m.id) }}>
               <Figure m={m} sizes={i === 0 ? "(max-width: 900px) 92vw, 60vw" : "(max-width: 900px) 92vw, 34vw"} />
             </div>
           ))}

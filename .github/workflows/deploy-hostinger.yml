@@ -1,0 +1,70 @@
+# Builds the static site (pulling the latest published content from Sanity)
+# and uploads it to Hostinger over FTP.
+#
+# Runs when:
+#   - code is pushed to main
+#   - content is published in Sanity (Sanity webhook -> GitHub "repository_dispatch")
+#   - you press "Run workflow" on the Actions tab
+#
+# Setup (GitHub repo -> Settings -> Secrets and variables -> Actions): see SETUP-CMS.md.
+# Until the FTP_SERVER secret exists, the workflow only builds (a useful check) and skips the upload.
+
+name: Build and deploy to Hostinger
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [sanity-publish]
+  workflow_dispatch:
+
+# One deployment at a time; a newer run waits for the current one instead of cancelling it.
+concurrency:
+  group: deploy-hostinger
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    env:
+      HAS_FTP: ${{ secrets.FTP_SERVER != '' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      # Keep processed CMS images between runs so only new uploads are converted.
+      - uses: actions/cache@v4
+        with:
+          path: |
+            .cms-cache
+            public/media/cms
+          key: cms-media-${{ github.run_id }}
+          restore-keys: cms-media-
+
+      - run: npm ci
+
+      - name: Build (sync content from Sanity, then next build)
+        run: npm run build
+        env:
+          SANITY_PROJECT_ID: ${{ vars.SANITY_PROJECT_ID }}
+          SANITY_DATASET: ${{ vars.SANITY_DATASET || 'production' }}
+          NEXT_PUBLIC_SITE_URL: ${{ vars.SITE_URL }}
+          NEXT_PUBLIC_FORM_ENDPOINT: ${{ vars.FORM_ENDPOINT }}
+
+      - name: Upload to Hostinger
+        if: env.HAS_FTP == 'true'
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: ./out/
+          server-dir: ${{ vars.FTP_SERVER_DIR || 'public_html/' }}
+
+      - name: Note
+        if: env.HAS_FTP != 'true'
+        run: echo "Built successfully. Upload skipped — add the FTP_SERVER, FTP_USERNAME and FTP_PASSWORD secrets to deploy to Hostinger."

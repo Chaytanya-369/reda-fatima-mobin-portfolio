@@ -4,6 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import Img from "./Img";
 import { heroReel } from "@/content/site";
+import { copy } from "@/content/copy";
 import { projects } from "@/content/projects";
 
 const pad = (n: number) => String(n).padStart(2, "0");
@@ -82,7 +83,7 @@ export default function Hero() {
     <section className="hero" id="top" ref={root} data-hero tabIndex={-1} aria-labelledby="hero-title">
       <div className="hero__bg" aria-hidden="true">
         {heroReel.map((r, k) => (
-          <div key={r.id} className={`hero__slide${k === i ? " is-active" : k === prev ? " is-leaving" : ""}`}>
+          <div key={k} className={`hero__slide${k === i ? " is-active" : k === prev ? " is-leaving" : ""}`}>
             <Img id={r.id} alt="" sizes="100vw" priority={k === 0} fill />
           </div>
         ))}
@@ -99,15 +100,13 @@ export default function Hero() {
 
         <div className="hero__main">
           <div className="hero__copy">
-            <p className="hero__kicker hero__fade">Reda Fatma Mobin — Filmmaker · Screenwriter · Creative Strategist</p>
+            <p className="hero__kicker hero__fade">{copy.hero.kicker}</p>
             <h1 className="hero__title" id="hero-title" data-reveal="split">
-              <span className="w"><span className="wi">Stories</span></span>{" "}
-              <span className="w"><span className="wi">that</span></span>{" "}
-              <span className="w"><span className="wi">stay.</span></span>
+              {copy.hero.title.split(/\s+/).map((w, k, all) => (
+                <span key={k}><span className="w"><span className="wi">{w}</span></span>{k < all.length - 1 ? " " : ""}</span>
+              ))}
             </h1>
-            <p className="hero__lead hero__fade">
-              Reda Fatma Mobin researches, writes, directs and shoots — documentaries, fiction and photo stories — and leads organic content for ISB Admissions.
-            </p>
+            <p className="hero__lead hero__fade">{copy.hero.lead}</p>
             <div className="hero__ctas hero__fade">
               <Link href="/work/gharq/" className="btn btn--red">Watch the Gharq trailer <span className="btn__icon" aria-hidden="true">▸</span></Link>
               <Link href="/#contact" className="btn btn--ghost">Get in touch <span className="btn__icon" aria-hidden="true">▸</span></Link>

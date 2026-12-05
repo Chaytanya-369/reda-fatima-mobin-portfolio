@@ -6,6 +6,8 @@ import Img from "../Img";
 import Split from "../Split";
 import Eyebrow from "../Eyebrow";
 import { processStages, skills, kit } from "@/content/site";
+import { copy } from "@/content/copy";
+import Rich from "../Rich";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 const N = processStages.length;
@@ -55,9 +57,9 @@ export default function Process() {
           <div className="sec-head">
             <div>
               <Eyebrow>Process</Eyebrow>
-              <h2 id="process-title" className="h2"><Split text="From first look to final cut." /></h2>
+              <h2 id="process-title" className="h2"><Split text={copy.process.heading} /></h2>
             </div>
-            <p className="sec-head__side" data-reveal="up">Six movements that run through Reda’s work — each one traced to a real project. Scroll the timeline, or pick a clip.</p>
+            <p className="sec-head__side" data-reveal="up"><Rich text={copy.process.intro} /></p>
           </div>
 
           <div className="monitor" aria-live="polite">
